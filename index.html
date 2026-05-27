@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сравнительная таблица SmartLogic</title>
+  <style>
+    :root{
+      --bg-main:#f5f7f9;
+      --bg-card:#ffffff;
+      --bg-soft:#f0f3f6;
+      --border-soft:#dde3eb;
+      --border-strong:#c3cedd;
+      --text-main:#22252b;
+      --text-muted:#6f7784;
+      --accent:#4ca776;
+      --accent-soft:#e4f4eb;
+      --accent-border:#b7e1c6;
+      --shadow-soft:0 14px 40px rgba(35, 46, 60, 0.12);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
+      color:var(--text-main);
+      background:
+        radial-gradient(circle at top left, rgba(76,167,118,0.09), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(79,124,201,0.06), transparent 52%),
+        linear-gradient(135deg,#f9fbfd,#eef2f7);
+      padding:32px 18px;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto 32px;
+      background:var(--bg-card);
+      border-radius:24px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid var(--border-soft);
+      overflow:hidden;
+    }
+
+    .hero{
+      padding:32px 32px 20px;
+      background:
+        linear-gradient(90deg, rgba(76,167,118,0.16), rgba(255,255,255,0) 60%),
+        linear-gradient(180deg,#ffffff,#f7fafc);
+      border-bottom:1px solid var(--border-soft);
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:7px 14px;
+      border-radius:999px;
+      border:1px solid var(--accent-border);
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    h1{
+      margin:0 0 8px;
+      font-size:26px;
+      letter-spacing:-.01em;
+    }
+
+    .subtitle{
+      margin:0;
+      max-width:720px;
+      font-size:14px;
+      color:var(--text-muted);
+      line-height:1.6;
+    }
+
+    .section{
+      padding:20px 26px 24px;
+    }
+
+    .section-title{
+      margin:0 0 6px;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .section-caption{
+      margin:0 0 12px;
+      font-size:13px;
+      color:var(--text-muted);
+    }
+
+    .table-wrap{
+      margin-top:4px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid var(--border-strong);
+      background:var(--bg-card);
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      font-size:13px;
+    }
+
+    thead th{
+      position:sticky;
+      top:0;
+      z-index:1;
+      text-align:left;
+      padding:12px 14px;
+      background:linear-gradient(180deg,#f5f7fb,#e6ecf5);
+      border-bottom:1px solid var(--border-strong);
+      color:#434955;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      font-size:11px;
+    }
+
+    tbody td{
+      padding:12px 14px;
+      vertical-align:top;
+      border-bottom:1px solid var(--border-soft);
+      border-right:1px solid var(--border-soft);
+      background:linear-gradient(180deg,#ffffff,#f9fbfd);
+    }
+
+    tbody tr:nth-child(even) td{
+      background:linear-gradient(180deg,#f9fbfd,#f4f7fb);
+    }
+
+    tbody tr:hover td{
+      background:#f0f6ff;
+    }
+
+    th:last-child,
+    td:last-child{
+      border-right:none;
+    }
+
+    .profile{
+      font-weight:600;
+      margin-bottom:4px;
+    }
+
+    .note{
+      font-size:12px;
+      color:var(--text-muted);
+      margin-top:3px;
+    }
+
+    .section-label{
+      display:inline-block;
+      margin-bottom:4px;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--accent);
+      font-weight:600;
+    }
+
+    .plus{
+      color:#1f7a52;
+    }
+
+    .minus{
+      color:#b53939;
+    }
+
+    .list-line{
+      display:block;
+      margin-bottom:2px;
+    }
+
+    .block-card{
+      margin-top:12px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:var(--bg-soft);
+      border:1px solid var(--border-soft);
+    }
+
+    .block-title{
+      margin:0 0 6px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .block-text{
+      margin:0;
+      font-size:13px;
+      color:var(--text-muted);
+      line-height:1.6;
+    }
+
+    .bullet{
+      margin:2px 0;
+    }
+
+    .footer{
+      padding:0 26px 22px;
+      font-size:11px;
+      color:var(--text-muted);
+    }
+
+    @media (max-width: 960px){
+      body{padding:18px 10px;}
+      .hero{padding:24px 18px 16px;}
+      .section{padding:18px;}
+      .wrap{border-radius:18px;}
+      table{display:block; overflow:auto;}
+      th,td{min-width:220px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Business Assistant Report</div>
+      <h1>Сравнительная таблица конкурентов SmartLogic</h1>
+            </p>
+    </header>
+
+    <!-- СРАВНИТЕЛЬНАЯ ТАБЛИЦА AVITO -->
+    <section class="section">
+      <div class="section-title">Сравнительная таблица по Avito</div>
+      <p class="section-caption">
+        Сводные данные по ключевым профилям: позиционирование, продукт, сильные и слабые стороны относительно комплекта "Милан".
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:23%;">Профиль на Avito</th>
+              <th style="width:24%;">Что продает</th>
+              <th style="width:27%;">Плюсы по сравнению с SmartLogic "Милан"</th>
+              <th style="width:26%;">Минусы по сравнению с SmartLogic "Милан"</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- SmartLogic -->
+            <tr>
+              <td>
+                <div class="profile">SmartLogic "САДОВАЯ МЕБЕЛЬ" (ваш профиль)</div>
+                <p class="note">
+                  Садовая мебель из алюминия, комплекты "Милан", "Детройт", "Ницца", шезлонги, зонты.
+                </p>
+              </td>
+              <td>Садовая мебель из алюминия, комплекты "Милан", "Детройт", "Ницца", шезлонги, зонты.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Четкие цифры: срок службы &gt;20 лет, нагрузка 150 кг, гарантия 1 год по договору.</span>
+                <span class="list-line plus">• Бренд-страница, рейтинг 5.0, 80 отзывов, значок "Надежный продавец".</span>
+                <span class="list-line plus">• УТП: алюминий, не ржавеет, дождь/солнце, климат, доставка по РФ.</span>
+                <span class="list-line plus">• Работа с B2C и HoReCa.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Меньше брендовой известности, чем у федеральных игроков (4SiS, De-Light).</span>
+                <span class="list-line minus">• Нет широкой офлайн-сети (шоу-румы в регионах).</span>
+                <span class="list-line minus">• На сайте нет отдельного блока для HoReCa.</span>
+              </td>
+            </tr>
+
+            <!-- ЭСТИВО -->
+            <tr>
+              <td>
+                <div class="profile">ЭСТИВО</div>
+                <p class="note">
+                  Плетеная мебель из ротанга и роупа; другой материал, но показательный конкурент по продажам.
+                </p>
+              </td>
+              <td>Плетеная мебель из искусственного ротанга и роупа.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Собственное производство.</span>
+                <span class="list-line plus">• Гарантия на 2 года.</span>
+                <span class="list-line plus">• Алюминиевый каркас.</span>
+                <span class="list-line plus">• Цена в премиум-сегменте (та же ЦА, что и у SmartLogic).</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Нет четкого срока службы (размытое "долговечная", а не "10+ лет").</span>
+                <span class="list-line minus">• Нагрузка всего 120 кг.</span>
+                <span class="list-line minus">• Комплект дороже, но предметов меньше (180 000 ₽ за 3 предмета против 150 000 ₽ за 5).</span>
+                <span class="list-line minus">• Ротанг сложнее чистить (чехлы не снимаются и не стираются).</span>
+                <span class="list-line minus">• Гарантия не выделена на финальных страницах.</span>
+                <span class="list-line minus">• Плетеная мебель более объемная при доставке (дороже логистика).</span>
+              </td>
+            </tr>
+
+            <!-- Full comfort -->
+            <tr>
+              <td>
+                <div class="profile">Full comfort</div>
+                <p class="note">
+                  Разные сегменты: больше в сторону массового рынка с сильной репутацией и широким ассортиментом.
+                </p>
+              </td>
+              <td>Садовая мебель (ротанг, металл, есть позиции из алюминия).</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Отличная репутация: рейтинг 5.0, 73 отзыва; клиенты хвалят быструю доставку.</span>
+                <span class="list-line plus">• Широкий ассортимент (более 70 позиций).</span>
+                <span class="list-line plus">• Гарантия 12 месяцев, четко заявлена.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Другой материал (ротанг), нет акцента на премиальный алюминий.</span>
+                <span class="list-line minus">• Цена 37-47 тыс. за комплекты (масс-маркет vs премиум).</span>
+                <span class="list-line minus">• Нет "вечного алюминия" в коммуникации.</span>
+                <span class="list-line minus">• Риск несоответствия размеров (есть жалобы в отзывах).</span>
+              </td>
+            </tr>
+
+            <!-- JOYCOM -->
+            <tr>
+              <td>
+                <div class="profile">JOYCOM</div>
+                <p class="note">
+                  Садовая мебель для улицы и террасы; не прямой конкурент по цене и фокусу, но полезен для ориентира.
+                </p>
+              </td>
+              <td>Садовая мебель для террасы, веранды, дачи, кафе, ресторанов, отелей, яхт.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Широкий ассортимент (ротанг, тик, роуп, алюминий, акация).</span>
+                <span class="list-line plus">• Опыт более 15 лет на рынке.</span>
+                <span class="list-line plus">• Бесплатные консультации, помогают с выбором.</span>
+                <span class="list-line plus">• Работа с HoReCa, отелями, яхтами (премиум-сегмент).</span>
+                <span class="list-line plus">• Доставка по всей России.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Нет рейтинга и отзывов на Avito.</span>
+                <span class="list-line minus">• Нет статуса "Надежный продавец".</span>
+                <span class="list-line minus">• Нет конкретных цен (нужно звонить).</span>
+                <span class="list-line minus">• Размытая специализация: продают все.</span>
+                <span class="list-line minus">• Нет гарантии в описании.</span>
+                <span class="list-line minus">• Нет четкого срока службы ("10+ лет" и т.п.).</span>
+              </td>
+            </tr>
+
+            <!-- Изделия из металла -->
+            <tr>
+              <td>
+                <div class="profile">"Изделия из металла"</div>
+                <p class="note">
+                  Уличная мебель для дачи и кафе (алюминий), диваны Loft и комплект из алюминия+дерево.
+                </p>
+              </td>
+              <td>
+                Уличная мебель для дачи и кафе (алюминий), диваны для террасы (Loft, 2- и 3-местные),
+                комплект садовой мебели 5 мест (алюминий + дерево).
+              </td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Фокус на "изделиях из металла" (ощущение собственного производства).</span>
+                <span class="list-line plus">• Есть комплект алюминий + дерево.</span>
+                <span class="list-line plus">• Более низкая цена по отдельным позициям (от 30 800 ₽).</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Мало социального доказательства (2 подписчика, нет отзывов).</span>
+                <span class="list-line minus">• Ограниченный ассортимент: всего несколько объявлений.</span>
+                <span class="list-line minus">• Нет четких цифр по сроку службы, нагрузке, гарантии.</span>
+                <span class="list-line minus">• Локальность (МО), нет ощущения федерального масштаба.</span>
+              </td>
+            </tr>
+
+            <!-- MIOS HOME -->
+            <tr>
+              <td>
+                <div class="profile">MIOS HOME</div>
+                <p class="note">
+                  Мебель из алюминия и мягких подушек, элементы дерева и керамогранита, широкий ассортимент.
+                </p>
+              </td>
+              <td>
+                Мебель из алюминия и мягких подушек с элементами дерева и керамогранита, под разные индивидуальные предпочтения.
+              </td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Более низкие цены на часть ассортимента.</span>
+                <span class="list-line plus">• Широкий выбор мебели для дачи "все в одном месте".</span>
+                <span class="list-line plus">• Гарантия 1 год.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• По Милано стоимость выше, набор изделий другой.</span>
+                <span class="list-line minus">• Нет фокуса на премиальной алюминиевой садовой мебели.</span>
+                <span class="list-line minus">• Нет четких цифр по сроку службы и нагрузке.</span>
+                <span class="list-line minus">• Меньше доверия и отзывов.</span>
+                <span class="list-line minus">• Почти нет HoReCa-позиционирования.</span>
+                <span class="list-line minus">• Часто требуется отдельный запрос под алюминий.</span>
+              </td>
+            </tr>
+
+            <!-- ROMARDI -->
+            <tr>
+              <td>
+                <div class="profile">ROMARDI (фабрика плетеной мебели)</div>
+                <p class="note">
+                  Фабрика с собственным производством и акцентом на ротанг и HoReCa-проекты.
+                </p>
+              </td>
+              <td>
+                Фабрика плетеной мебели Romardi (основана в 2015, Казань). Цельный алюминиевый каркас,
+                ручное плетение премиальным ротангом, подушки с влагозащитой.
+              </td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Собственное производство.</span>
+                <span class="list-line plus">• Бренд-страница, рейтинг 5.0, 80 отзывов, значок "Надежный продавец".</span>
+                <span class="list-line plus">• Явный акцент на террасы и кафе (HoReCa).</span>
+                <span class="list-line plus">• Оплата после получения, разные способы оплаты.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Основной фокус на ротанге, алюминий менее раскрыт.</span>
+                <span class="list-line minus">• Описание гарантии не клиентоориентированное.</span>
+                <span class="list-line minus">• В ряде позиций стоимость выше.</span>
+              </td>
+            </tr>
+
+            <!-- Lux Garden -->
+            <tr>
+              <td>
+                <div class="profile">Lux Garden</div>
+                <p class="note">
+                  Плетеная мебель ручной работы с сильной коммуникацией и активным маркетингом.
+                </p>
+              </td>
+              <td>Плетеная мебель ручной работы.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Ассортимент сопоставим с Милано по формату.</span>
+                <span class="list-line plus">• Гарантия 1,5 года.</span>
+                <span class="list-line plus">• Бренд-страница, &gt;50 отзывов, значок "Надежный продавец", ссылки на соцсети.</span>
+                <span class="list-line plus">• Маркетинг: официальная рассрочка, бесплатная консультация.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Снижает цену за счет акций и скидок.</span>
+                <span class="list-line minus">• Акцент на быстрой отгрузке и доставке по району.</span>
+                <span class="list-line minus">• Благодаря платным инструментам часто в топ-выдаче.</span>
+                <span class="list-line minus">• Создает ощущение рынка с множеством продавцов и тем же товаром.</span>
+                <span class="list-line minus">• Доставка только после оплаты, не всегда актуальные фото.</span>
+              </td>
+            </tr>
+
+            <!-- GreenWeen -->
+            <tr>
+              <td>
+                <div class="profile">GreenWeen (косвенный конкурент)</div>
+                <p class="note">
+                  Большой маркетплейс-формат: мебель и аксессуары для дома, салона и террасы.
+                </p>
+              </td>
+              <td>
+                Более 800 наименований мебели и аксессуаров: банкетки, обувницы, стеллажи, садовая мебель,
+                столы, стулья, аксессуары для ванной и др.
+              </td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Более низкие цены на часть позиций.</span>
+                <span class="list-line plus">• Широкий ассортимент для дома и дачи у одного продавца.</span>
+                <span class="list-line plus">• Удобно для клиентов с запросом "все для дачи в одном месте".</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы</span>
+                <span class="list-line minus">• Нет фокуса на премиальной алюминиевой садовой мебели.</span>
+                <span class="list-line minus">• Нет четких цифр по сроку службы (&gt;20 лет), нагрузке (150 кг) и гарантии 1 год по договору.</span>
+                <span class="list-line minus">• Меньше доверия и социального доказательства.</span>
+                <span class="list-line minus">• Нет явного позиционирования под HoReCa.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ТАБЛИЦА: РЫНОК В ЦЕЛОМ (КОМПАНИИ) -->
+    <section class="section">
+      <div class="section-title">Рынок в целом: компании и стратегия</div>
+      <p class="section-caption">
+        Обзор ключевых игроков рынка премиальной и массовой садовой мебели и стратегический вывод по каждой позиции.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Компания</th>
+              <th style="width:27%;">Продукт / что продает</th>
+              <th style="width:27%;">Плюсы</th>
+              <th style="width:28%;">Минусы и вывод</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- SmartLogic -->
+            <tr>
+              <td>
+                <div class="profile">SmartLogic</div>
+              </td>
+              <td>Комплект "Милан": алюминий + влагоотталкивающий текстиль, 5 предметов.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Технологично: "вечный алюминий", порошковая краска, УФ-защита, легкий вес, простая сборка.</span>
+                <span class="list-line plus">• Ценность: более 10 лет службы, доставка до 50 км в подарок, оплата частями.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Гарантия всего 1 год (для премиума слабовато).</span>
+                <span class="list-line minus">• Нет расширенного сервиса (как у ISLAND).</span>
+                <span class="list-line minus">• Слабо показана B2B-ценность (для кафе/отелей).</span>
+                <span class="list-line">Вывод: сильная позиция "инвестиция на годы". Усилить гарантию и постпродажное обслуживание.</span>
+              </td>
+            </tr>
+
+            <!-- Fabrika ISLAND -->
+            <tr>
+              <td>
+                <div class="profile">Fabrika ISLAND</div>
+              </td>
+              <td>Плетеная мебель (полиротанг на алюминии) с бессрочным сервисом.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Сервис-лидер: бессрочное обслуживание, реставрация.</span>
+                <span class="list-line plus">• Индивидуальные проекты, свое производство.</span>
+                <span class="list-line plus">• Заявленный срок службы 15+ лет.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Фокус на ротанге, не на текстильном алюминии.</span>
+                <span class="list-line minus">• Цена и условия часто не до конца прозрачны.</span>
+                <span class="list-line">Вывод: главный конкурент по сервису. Ответ SmartLogic - усилить гарантию и поддержку после покупки.</span>
+              </td>
+            </tr>
+
+            <!-- Kettal / Gloster -->
+            <tr>
+              <td>
+                <div class="profile">Kettal / Gloster</div>
+              </td>
+              <td>Европейский премиум: алюминий + тик / текстиль от мировых дизайнеров.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Статус и дизайн: сильный бренд, эксклюзивные коллекции.</span>
+                <span class="list-line plus">• Европейское качество и имидж.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Цена в 2-5 раз выше.</span>
+                <span class="list-line minus">• Долгая поставка под заказ.</span>
+                <span class="list-line">Вывод: не прямой конкурент по цене. SmartLogic - "европейское качество без переплаты за бренд".</span>
+              </td>
+            </tr>
+
+            <!-- King Arts / Kury -->
+            <tr>
+              <td>
+                <div class="profile">King Arts / Kury (OEM-Китай)</div>
+              </td>
+              <td>Производство под заказ: алюминий, ротанг, текстиль для других брендов.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Гибкость по дизайну и объему.</span>
+                <span class="list-line plus">• Низкая цена для B2B-партнеров.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Нет прямой работы с конечным клиентом.</span>
+                <span class="list-line minus">• Качество зависит от партии и фабрики.</span>
+                <span class="list-line">Вывод: риск, что локальные продавцы копируют ваши решения. Ответ - усиление бренда и сервиса SmartLogic.</span>
+              </td>
+            </tr>
+
+            <!-- IKEA -->
+            <tr>
+              <td>
+                <div class="profile">IKEA (исторически, outdoor)</div>
+              </td>
+              <td>Масс-маркет: алюминий, сталь, дерево, ротанг.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Удобство покупки, привычный бренд.</span>
+                <span class="list-line plus">• Готовые решения "из коробки".</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Срок службы обычно 3-5 сезонов.</span>
+                <span class="list-line minus">• Не продается как инвестиция "на 10+ лет".</span>
+                <span class="list-line">Вывод: SmartLogic выигрывает как более долговечное премиальное решение.</span>
+              </td>
+            </tr>
+
+            <!-- 4SiS / Hoff -->
+            <tr>
+              <td>
+                <div class="profile">4SiS / Hoff</div>
+              </td>
+              <td>Крупные сети с садовой мебелью как одной из категорий.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Высокая узнаваемость.</span>
+                <span class="list-line plus">• Широкий ассортимент на любой бюджет.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Нет глубокой экспертизы в алюминии.</span>
+                <span class="list-line minus">• Качество "среднее" по отношению к цене.</span>
+                <span class="list-line">Вывод: SmartLogic сильнее за счет узкой специализации и инженерного подхода.</span>
+              </td>
+            </tr>
+
+            <!-- Массовый Avito -->
+            <tr>
+              <td>
+                <div class="profile">Массовый сегмент Avito</div>
+              </td>
+              <td>Алюминиевые комплекты без бренда, часто из Китая или локальной сборки.</td>
+              <td>
+                <span class="section-label">Плюсы</span>
+                <span class="list-line plus">• Цена ниже на 30-50%.</span>
+                <span class="list-line plus">• Быстрая выдача со склада.</span>
+              </td>
+              <td>
+                <span class="section-label">Минусы и вывод</span>
+                <span class="list-line minus">• Риск качества и отсутствия реальной гарантии.</span>
+                <span class="list-line minus">• Нет бренда, отзывов и подтвержденной истории.</span>
+                <span class="list-line">Вывод: SmartLogic выигрывает доверием, прозрачностью и юридически оформленной гарантией.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ТАБЛИЦА: КРАТКИЕ ВЫВОДЫ ПО РЫНКУ -->
+    <section class="section">
+      <div class="section-title">Краткие выводы по общему рынку</div>
+      <p class="section-caption">
+        Концентрировано: где SmartLogic сильнее и чем можно отвечать на ключевые преимущества конкурентов.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32%;">Кто</th>
+              <th style="width:32%;">В чем они сильнее</th>
+              <th style="width:36%;">Что делает SmartLogic в ответ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="profile">ISLAND</div></td>
+              <td>Сильный сервис и бессрочное обслуживание.</td>
+              <td>Ответ - усилить гарантию и сервисный пакет вокруг алюминия: расширенная гарантия, обслуживание, чек-листы по уходу.</td>
+            </tr>
+            <tr>
+              <td><div class="profile">Kettal / Gloster</div></td>
+              <td>Статус, дизайнерский бренд, высокая цена.</td>
+              <td>Ответ - показать европейский уровень качества без переплаты за логотип: фото, упаковка, кейсы, оформление сайта.</td>
+            </tr>
+            <tr>
+              <td><div class="profile">Массовый Avito и сети</div></td>
+              <td>Цена и простота покупки.</td>
+              <td>Ответ - считать выгоду за 10+ лет и объяснять, почему "дороже сейчас" - выгоднее, чем 3 раза покупать дешевую мебель.</td>
+            </tr>
+            <tr>
+              <td><div class="profile">OEM-Китай</div></td>
+              <td>Гибкость под B2B и низкая себестоимость.</td>
+              <td>Ответ - убрать у клиента желание "играть в производителя": дать готовые решения, кастомизацию и сервис в России.</td>
+            </tr>
+            <tr>
+              <td><div class="profile">4SiS / Hoff и др.</div></td>
+              <td>Узнаваемость сети.</td>
+              <td>Ответ - строить образ эксперта по алюминию и улице, а не "мебель всего понемногу".</td>
+            </tr>
+            <tr>
+              <td><div class="profile">SmartLogic</div></td>
+              <td>Инженерные цифры, алюминий, реальный срок службы.</td>
+              <td>Опора - конкретные цифры и экспертиза в алюминии. Их и подчеркивать во всех точках контакта.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- КРАТКИЙ АНАЛИЗ ТАБЛИЦЫ AVITO -->
+    <section class="section">
+      <div class="section-title">Краткий анализ таблицы</div>
+      <p class="section-caption">
+        Группировка конкурентов по сегментам и ключевые выводы, на чем SmartLogic выигрывает.
+      </p>
+
+      <div class="block-card">
+        <h3 class="block-title">1. Прямые конкуренты по сегменту (премиум, алюминий)</h3>
+        <p class="block-text">
+          ЭСТИВО и ROMARDI ближе всего по позиционированию: фабрики, премиум-сегмент, собственное производство и акцент на дизайне.
+          SmartLogic выигрывает за счет четких цифр по сроку службы, нагрузке и понятной гарантии, а также более выгодной цены за комплект.
+        </p>
+      </div>
+
+      <div class="block-card">
+        <h3 class="block-title">2. Конкуренты с сильной репутацией, но другим материалом / сегментом</h3>
+        <p class="block-text">
+          Full comfort и Lux Garden сильны по отзывам, статусу "Надежный продавец" и маркетингу, но работают в основном с ротангом и более низким чеком.
+          Они ориентируются на клиента "дешево и красиво", в то время как SmartLogic - про "надежно на годы" и премиальный алюминий.
+        </p>
+      </div>
+
+      <div class="block-card">
+        <h3 class="block-title">3. Косвенные конкуренты и игроки без четкого позиционирования</h3>
+        <p class="block-text">
+          Joycom, GreenWeen, MIOS HOME и "Изделия из металла" дают широкий ассортимент или низкую цену, но без конкретных цифр по сроку службы, нагрузке и гарантии.
+          Они не формируют сильной угрозы, потому что не закрывают ключевой запрос на прозрачность и экспертизу в алюминии.
+        </p>
+      </div>
+
+      <div class="block-card" style="border-left:4px solid var(--accent);">
+        <h3 class="block-title">Наша сила: конкретные цифры и экспертиза</h3>
+        <p class="block-text">
+          Наша сила: конкретные цифры и экспертиза в алюминии. Их и подчеркивать.
+        </p>
+      </div>
+    </section>
+
+    <!-- АНАЛИЗ САЙТА -->
+    <section class="section">
+      <div class="section-title">Сайт SmartLogic</div>
+      <div class="section-caption">
+        Сильные стороны сайта и зоны роста с точки зрения моего опыта по работе с клиентами в вашей нише.
+      </div>
+
+      <div class="block-card">
+        <h3 class="block-title">Плюсы сайта SmartLogic</h3>
+        <p class="block-text">
+          <span class="bullet">1. Четкое позиционирование в алюминиевом сегменте:</span> акцент на коррозионностойкость, устойчивость к дождю и солнцу, премиальная уличная мебель, а не просто "мебель для дома".<br>
+          <span class="bullet">2. Сильные УТП по продукту:</span> срок службы более 20 лет, нагрузка до 150 кг, гарантия 1 год по договору - создают ощущение инженерного подхода и надежности.<br>
+          <span class="bullet">3. Работа с доверием:</span> реальные фото клиентов, видео и краш-тесты, отзывы на Яндекс и Avito, бренд-страница с рейтингом 5.0 и значком "Надежный продавец".<br>
+          <span class="bullet">4. Несколько сегментов:</span> частные клиенты и HoReCa, что расширяет рынок и увеличивает количество сценариев продаж.<br>
+          <span class="bullet">5. Логистика:</span> склад в Москве, доставка по России и СНГ, описанная отправка в день оплаты и разные способы оплаты.
+        </p>
+      </div>
+
+      <div class="block-card">
+        <h3 class="block-title">Что доработать на сайте</h3>
+        <p class="block-text">
+          <span class="bullet">1. Сильнее закрыть страхи и возражения:</span> добавить визуальное сравнение "алюминий vs ротанг vs пластик" и кейсы "как мы делали террасу для кафе / двора ЖК".<br>
+          <span class="bullet">2. Выделить B2B-сегменты:</span> отдельные блоки/страницы для HoReCa, девелоперов, управляющих компаний, дизайнеров и архитекторов - это стандарт для премиальной outdoor-мебели в 2026 году.<br>
+          <span class="bullet">3. Добавить интерактив:</span> онлайн-конструктор комплекта, калькулятор окупаемости для HoReCa, 3D-просмотр или AR-примерку мебели в пространстве.<br>
+          <span class="bullet">4. Развить контент-маркетинг:</span> гайды "как выбрать садовую мебель", "как ухаживать за алюминием", "как оформить террасу кафе/ЖК" для роста доверия и SEO.<br>
+          <span class="bullet">5. Поработать с дизайнерами и партнерами:</span> блок "Для дизайнеров и архитекторов", условия сотрудничества, % и пакет материалов (3D, чертежи).<br>
+          <span class="bullet">6. Упаковать премиальные кейсы:</span> оформленные истории проектов, кафе, отели, ЖК, видеоинтервью с клиентами и подробные кейс-стади.
+        </p>
+      </div>
+    </section>
+
+        </footer>
+  </div>
+</body>
+</html>
